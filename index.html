@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171326">
+<title>MOON TAROT | 오늘의 타로</title>
+<style>
+:root{--bg:#171326;--panel:#211b35;--gold:#e8c985;--muted:#b9b0ca;--cream:#fff7e8}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--cream);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;background:radial-gradient(ellipse at 50% 0%,#45345e 0,#211b35 35%,#171326 75%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.3;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:47px 47px}
+header{text-align:center;padding:35px 16px 18px;position:relative} .eyebrow{letter-spacing:5px;color:var(--gold);font-size:11px}
+h1{font-family:Georgia,serif;font-size:clamp(38px,8vw,62px);font-weight:400;letter-spacing:4px;margin:9px 0 4px}
+.sub{color:var(--muted);font-size:14px;margin:0}
+main{width:min(920px,92%);margin:15px auto 55px;position:relative}
+.panel{background:linear-gradient(145deg,rgba(49,39,69,.92),rgba(30,25,47,.94));border:1px solid rgba(232,201,133,.3);border-radius:24px;padding:clamp(20px,4vw,36px);box-shadow:0 20px 70px #09071180}
+h2{font-size:20px;font-weight:600;text-align:center;margin:0 0 9px}.hint{text-align:center;color:var(--muted);font-size:13px;line-height:1.7;margin:0 auto 24px}
+.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+button{border:1px solid rgba(232,201,133,.55);background:#332845;color:var(--cream);border-radius:999px;padding:11px 20px;font-size:14px;cursor:pointer;transition:.2s}
+button:hover{background:#4b3a5d;transform:translateY(-2px)}button.active,.primary{background:var(--gold);color:#241b2d;border-color:var(--gold);font-weight:700}
+.primary{padding:14px 30px;font-size:15px;display:block;margin:0 auto}
+.spread{display:flex;justify-content:center;gap:clamp(8px,2vw,20px);flex-wrap:wrap;min-height:205px;align-items:center}
+.card{width:clamp(105px,22vw,150px);height:205px;border-radius:13px;padding:7px;background:linear-gradient(145deg,#e8c985,#9c7445);box-shadow:0 12px 30px #09071180;cursor:pointer;transition:transform .35s;perspective:800px}
+.card:hover{transform:translateY(-8px) rotate(-1deg)}.card-inner{height:100%;border:1px solid #493453;border-radius:9px;background:radial-gradient(circle at 50% 35%,#514066,#211a34 75%);display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;position:relative;overflow:hidden}
+.card-inner:before{content:"✦  ·  ☾  ·  ✦";color:var(--gold);font-size:15px;letter-spacing:5px}.card-inner:after{content:"MOON TAROT";position:absolute;bottom:13px;font:10px Georgia;letter-spacing:2px;color:var(--gold)}
+.symbol{font-size:48px;color:var(--gold);margin:13px 0}
+.result{display:none;margin-top:28px}.result.show{display:block;animation:fade .5s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px}
+.meaning{border:1px solid rgba(232,201,133,.28);background:#17132680;border-radius:16px;padding:17px;text-align:center}
+.meaning .emoji{font-size:30px}.meaning h3{color:var(--gold);font-size:17px;margin:8px 0 3px}.position{color:#b9b0ca;font-size:11px;letter-spacing:1px}
+.meaning p{font-size:13px;line-height:1.75;color:#e5ddec;margin:9px 0 0}
+.advice{margin-top:15px;border-left:3px solid var(--gold);padding:12px 16px;background:#17132680;border-radius:0 12px 12px 0;color:#e9dfed;font-size:14px;line-height:1.8}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+footer{text-align:center;color:#9388a7;font-size:11px;padding:0 15px 28px;line-height:1.8}
+@media(max-width:480px){header{padding-top:27px}.card{height:170px}.spread{min-height:180px}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">A LITTLE GUIDE FROM THE UNIVERSE</div><h1>MOON TAROT</h1><p class="sub">마음에 집중하고, 오늘의 카드를 만나보세요.</p></header>
+<main>
+<section class="panel">
+<h2>어떤 타로를 볼까요?</h2>
+<p class="hint">궁금한 일을 마음속으로 떠올린 뒤 카드를 선택해 주세요.<br>타로는 미래를 확정하는 예언이 아닌, 생각을 정리하는 재미있는 참고 도구입니다.</p>
+<div class="controls" role="group" aria-label="카드 장수 선택">
+<button class="active" data-count="1">한 장 뽑기</button><button data-count="3">세 장 뽑기</button>
+</div>
+<div class="spread" id="spread" aria-label="뒤집힌 타로 카드"></div>
+<button class="primary" id="draw">카드 섞고 뽑기 ✦</button>
+<div class="result" id="result"><h2>당신의 카드</h2><p class="hint">카드의 상징을 오늘의 생각에 비춰보세요.</p><div class="results" id="results"></div><div class="advice" id="advice"></div><div class="actions"><button id="again">다시 뽑기</button><button id="share">결과 복사하기</button></div></div>
+</section>
+</main>
+<footer>MOON TAROT · 재미와 자기 성찰을 위한 콘텐츠입니다.<br>중요한 결정은 타로 결과만으로 내리지 마세요.</footer>
+<script>
+const deck=[
+["바보","🌱","새로운 시작과 가능성","완벽한 준비를 기다리기보다 작은 첫걸음을 내딛어 보세요. 낯선 경험에서 배울 점을 발견할 수 있습니다.","가벼운 호기심으로 시작해 보세요."],
+["마법사","✨","집중력과 실행력","이미 가진 능력과 자원을 활용할 때입니다. 생각만 하던 일을 구체적인 행동으로 옮겨 보세요.","할 수 있는 일 하나를 정해 바로 시작하세요."],
+["여사제","🌙","직감과 차분한 관찰","서두르기보다 상황을 조용히 살펴보세요. 아직 드러나지 않은 정보가 있을 수 있습니다.","충분히 듣고 생각한 뒤 판단하세요."],
+["여황제","🌷","성장과 풍요","꾸준히 돌본 것이 결실을 맺을 수 있습니다. 자신과 주변을 따뜻하게 대하는 것이 도움이 됩니다.","작은 성취도 소중히 여겨 보세요."],
+["황제","🏛️","질서와 책임","계획을 세우고 기본을 지키는 태도가 중요합니다. 감정에 휩쓸리기보다 현실적인 기준을 세워 보세요.","우선순위를 정리해 보세요."],
+["교황","📜","배움과 조언","믿을 만한 사람의 경험이나 검증된 방법에서 힌트를 얻을 수 있습니다.","혼자 고민하지 말고 조언을 구해 보세요."],
+["연인","💞","관계와 선택","사람 사이의 소통과 자신의 가치에 맞는 선택이 중요합니다.","상대의 마음과 나의 마음을 함께 살펴보세요."],
+["전차","🏇","의지와 전진","목표를 향해 나아갈 힘이 있습니다. 여러 방향으로 흩어진 에너지를 한곳에 모아 보세요.","오늘의 목표를 하나로 좁혀 보세요."],
+["힘","🦁","인내와 내면의 용기","강하게 밀어붙이기보다 침착함과 배려로 상황을 풀어갈 수 있습니다.","차분하게 한 단계씩 해결하세요."],
+["은둔자","🏮","성찰과 휴식","잠시 멈춰 혼자 생각할 시간이 도움이 됩니다. 자신에게 중요한 것이 무엇인지 돌아보세요.","조용한 시간을 잠깐 가져 보세요."],
+["운명의 수레바퀴","🎡","변화와 흐름","상황이 바뀌는 시기일 수 있습니다. 모든 것을 통제하려 하기보다 변화에 유연하게 대응하세요.","바뀐 상황에서 가능한 기회를 찾아보세요."],
+["정의","⚖️","균형과 공정함","사실을 차분히 확인하고 공정한 기준으로 판단하는 것이 중요합니다.","확인된 정보와 추측을 구분하세요."],
+["매달린 사람","🪢","관점의 전환","익숙한 방식이 통하지 않는다면 다른 관점에서 바라보세요. 잠깐의 기다림이 새로운 답을 줄 수 있습니다.","방법을 바꾸어 생각해 보세요."],
+["죽음","🦋","마무리와 변화","끝은 새로운 단계의 시작을 의미할 수 있습니다. 더 이상 필요하지 않은 습관이나 생각을 정리해 보세요.","변화를 두려워하지 말고 필요한 것을 남기세요."],
+["절제","🍶","조화와 회복","서로 다른 요소 사이에서 균형을 찾는 것이 중요합니다. 무리하지 말고 속도를 조절하세요.","작은 조정으로 균형을 맞춰 보세요."],
+["악마","🔗","집착과 유혹 살피기","나를 묶어 두는 습관이나 생각이 있는지 돌아볼 때입니다. 선택권이 있다는 사실을 기억하세요.","나에게 도움이 되는 선택인지 점검하세요."],
+["탑","⚡","흔들림과 재정비","예상과 다른 일이 생겨도 사실을 확인하고 차근차근 다시 세울 수 있습니다.","당황하지 말고 가장 중요한 것부터 정리하세요."],
+["별","⭐","희망과 회복","작은 희망을 발견하고 자신감을 회복하기 좋은 흐름입니다. 긴 호흡으로 바라보세요.","좋아지고 있는 부분을 기록해 보세요."],
+["달","🌕","불확실함과 상상","불안이나 추측이 커질 수 있으니 확인되지 않은 생각을 사실처럼 받아들이지 마세요.","모르는 것은 확인하고, 결론은 서두르지 마세요."],
+["태양","☀️","활력과 긍정","밝은 에너지와 자신감이 도움이 됩니다. 기쁜 일을 주변과 나누어 보세요.","잘한 점을 인정하고 즐거움을 표현하세요."],
+["심판","📯","깨달음과 새 출발","지난 경험을 돌아보고 배운 점을 다음 선택에 활용할 수 있습니다.","과거의 경험에서 한 가지 교훈을 찾아보세요."],
+["세계","🌍","완성과 성취","하나의 과정이 마무리되는 모습입니다. 여기까지 온 자신을 인정하고 다음 목표를 생각해 보세요.","마무리를 축하하고 다음 단계를 준비하세요."]
+];
+let count=1, picked=[];
+const spread=document.getElementById('spread');
+function makeBacks(){spread.innerHTML='';for(let i=0;i<count;i++){const c=document.createElement('div');c.className='card';c.innerHTML='<div class="card-inner"><div class="symbol">✦</div></div>';spread.appendChild(c)}}
+document.querySelectorAll('[data-count]').forEach(b=>b.addEventListener('click',()=>{count=Number(b.dataset.count);document.querySelectorAll('[data-count]').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('result').classList.remove('show');makeBacks()}));
+function draw(){const pool=[...deck];picked=[];while(picked.length<count){const i=Math.floor(Math.random()*pool.length);picked.push(pool.splice(i,1)[0])}
+const labels=count===1?['오늘의 메시지']:['과거','현재','앞으로의 방향'];
+document.getElementById('results').innerHTML=picked.map((c,i)=>`<article class="meaning"><div class="position">${labels[i]}</div><div class="emoji">${c[1]}</div><h3>${c[0]}</h3><strong>${c[2]}</strong><p>${c[3]}</p></article>`).join('');
+document.getElementById('advice').textContent='✦ 오늘의 작은 제안: '+picked.map(c=>c[4]).join(' ');
+document.getElementById('result').classList.add('show');
+spread.innerHTML=picked.map(c=>`<div class="card"><div class="card-inner"><div class="symbol">${c[1]}</div><div style="color:#fff7e8;font-size:13px">${c[0]}</div></div></div>`).join('');
+document.getElementById('draw').textContent='다시 섞어서 뽑기 ✦';
+}
+document.getElementById('draw').addEventListener('click',draw);
+document.getElementById('again').addEventListener('click',()=>{document.getElementById('result').classList.remove('show');makeBacks();document.getElementById('draw').textContent='카드 섞고 뽑기 ✦';window.scrollTo({top:0,behavior:'smooth'})});
+document.getElementById('share').addEventListener('click',async()=>{const labels=count===1?['오늘의 메시지']:['과거','현재','앞으로의 방향'];const txt='MOON TAROT\\n'+picked.map((c,i)=>`${labels[i]}: ${c[0]} - ${c[2]}\\n${c[3]}`).join('\\n\\n')+'\\n\\n재미와 자기 성찰을 위한 타로 결과입니다.';try{await navigator.clipboard.writeText(txt);document.getElementById('share').textContent='복사 완료 ✓'}catch(e){alert(txt)}});
+makeBacks();
+</script>
+</body>
+</html>
