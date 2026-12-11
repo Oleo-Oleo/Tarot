@@ -3,296 +3,395 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#171326">
-<title>MOON TAROT | 운명도 가끔은 웃긴다</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOON TAROT | 오늘의 운명</title>
 <style>
-:root{
- --bg:#171326;--panel:#251d39;--gold:#e8c985;
- --muted:#c0b5d0;--cream:#fff7e8;
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap');
+
+:root {
+  --bg:#100d20;
+  --panel:#1c1730;
+  --purple:#a78bfa;
+  --pink:#f0abfc;
+  --gold:#f5d58a;
+  --white:#f8f3ff;
+  --muted:#b7abc9;
 }
 *{box-sizing:border-box}
 body{
- margin:0;color:var(--cream);
- font-family:system-ui,"Noto Sans KR",sans-serif;
- background:radial-gradient(ellipse at top,#514064,#211b35 48%,#171326 85%);
- min-height:100vh;overflow-x:hidden;
+  margin:0;
+  min-height:100vh;
+  color:var(--white);
+  font-family:'Gowun Dodum',sans-serif;
+  background:
+    radial-gradient(circle at 20% 10%,#39265c 0,transparent 35%),
+    radial-gradient(circle at 85% 75%,#3c2050 0,transparent 35%),
+    var(--bg);
 }
-body:before{
- content:"";position:fixed;inset:0;pointer-events:none;
- opacity:.25;background-image:radial-gradient(#fff 1px,transparent 1px);
- background-size:43px 43px;
-}
-header{text-align:center;padding:35px 15px 20px}
-.eyebrow{color:var(--gold);letter-spacing:4px;font-size:11px}
-h1{font:normal clamp(39px,9vw,65px) Georgia;margin:12px 0 5px;letter-spacing:3px}
-.sub{color:var(--muted);font-size:14px}
-main{width:min(900px,93%);margin:15px auto 45px;position:relative}
+header{text-align:center;padding:42px 15px 20px}
+.logo{font-size:13px;letter-spacing:5px;color:var(--gold)}
+h1{font-family:'Jua';font-size:48px;margin:12px 0}
+.subtitle{color:var(--muted);line-height:1.8}
+.container{max-width:850px;margin:auto;padding:15px}
 .panel{
- background:linear-gradient(145deg,#352a49ed,#201a31f2);
- border:1px solid #e8c98555;border-radius:24px;
- padding:clamp(18px,4vw,35px);
- box-shadow:0 20px 70px #0006;
+  background:#ffffff0b;
+  border:1px solid #ffffff20;
+  border-radius:24px;
+  padding:25px;
+  margin:18px 0;
+  backdrop-filter:blur(10px);
 }
-h2{text-align:center;font-size:21px}
-.hint{text-align:center;color:var(--muted);font-size:13px;line-height:1.8}
+h2{font-family:'Jua';font-size:24px;margin-top:0}
 button{
- border:1px solid #e8c98588;background:#392d4b;color:var(--cream);
- border-radius:999px;padding:12px 19px;font-size:14px;
- cursor:pointer;transition:.2s;
+  border:0;border-radius:14px;padding:14px 20px;
+  font-family:'Jua';font-size:17px;cursor:pointer;
+  transition:.2s;
 }
-button:hover{transform:translateY(-2px);background:#534064}
-button.active,.primary{background:var(--gold);color:#241b2d;font-weight:800}
-.primary{display:block;margin:20px auto;padding:15px 30px;font-size:16px}
-.controls,.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px 0}
-.spread{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;min-height:205px;align-items:center}
-.card{
- width:clamp(105px,22vw,150px);height:205px;padding:7px;
- border-radius:13px;background:linear-gradient(145deg,#e8c985,#9c7445);
- box-shadow:0 12px 30px #0008;
+button:hover{transform:translateY(-3px);filter:brightness(1.1)}
+.primary{
+  background:linear-gradient(120deg,var(--purple),var(--pink));
+  color:#21142f;
 }
-.card-inner{
- height:100%;border:1px solid #a88c56;border-radius:9px;
- background:radial-gradient(circle at center,#59456c,#211a34 75%);
- display:flex;flex-direction:column;justify-content:center;align-items:center;
- text-align:center;position:relative;overflow:hidden;
+.secondary{background:#ffffff16;color:white;border:1px solid #ffffff25}
+.mode{display:flex;gap:10px}
+.mode button{flex:1}
+.mode button.active{background:var(--gold);color:#251b30}
+.question{
+  width:100%;padding:15px;border-radius:13px;
+  border:1px solid #ffffff25;background:#ffffff0c;
+  color:white;font-size:16px;font-family:inherit;
+  outline:none;margin:10px 0;
 }
-.back .card-inner:after{
- content:"MOON TAROT";position:absolute;bottom:13px;
- font:10px Georgia;letter-spacing:2px;color:var(--gold);
+.question::placeholder{color:#a99bbd}
+.center{text-align:center}
+.draw-btn{width:100%;font-size:20px;margin-top:15px;padding:18px}
+#result{display:none}
+.cards{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:15px;margin:20px 0;
 }
-.symbol{font-size:49px;margin:12px 0}
-.back .symbol{color:var(--gold)}
-.shake{animation:shake .65s ease infinite alternate}
-@keyframes shake{
- from{transform:translateY(0) rotate(-3deg)}
- to{transform:translateY(-12px) rotate(3deg)}
+.tarot-card{
+  background:linear-gradient(145deg,#35234d,#171326);
+  border:1px solid #d6b5ff65;border-radius:19px;
+  padding:20px 15px;text-align:center;
+  animation:appear .7s ease both;
 }
-.result{display:none;margin-top:30px}
-.result.show{display:block;animation:appear .6s ease}
-@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px}
-.meaning,.fortune{
- border:1px solid #e8c98544;background:#17132699;
- border-radius:16px;padding:18px;text-align:center;
+@keyframes appear{
+  from{opacity:0;transform:translateY(20px) rotateY(15deg)}
+  to{opacity:1;transform:translateY(0) rotateY(0)}
 }
-.meaning h3,.fortune h3{color:var(--gold);margin:8px 0}
-.meaning p,.fortune p{font-size:13px;line-height:1.8;color:#e9deef}
-.position{font-size:11px;letter-spacing:2px;color:var(--muted)}
-.emoji{font-size:35px;margin:8px}
-.joke{
- color:#f1d69b;font-weight:800;font-size:14px;
- margin:12px 0 5px;
+.card-emoji{font-size:55px;margin:8px}
+.card-name{font-family:'Jua';font-size:23px;color:var(--gold)}
+.card-en{font-size:12px;color:var(--muted);margin-top:5px}
+.keyword{
+  display:inline-block;background:#a78bfa25;color:#d7c4ff;
+  padding:6px 12px;border-radius:20px;margin:12px 0;font-size:13px;
 }
+.meaning{line-height:1.8;color:#eee5fa;text-align:left;font-size:15px}
 .advice{
- margin-top:17px;padding:16px;border-left:3px solid var(--gold);
- background:#17132699;border-radius:0 13px 13px 0;
- line-height:1.8;font-size:14px;
+  margin-top:14px;padding:13px;background:#ffffff0b;
+  border-radius:12px;text-align:left;line-height:1.7;
 }
-.section-title{text-align:center;color:var(--gold);margin:30px 0 14px}
-footer{text-align:center;color:#a89bb8;font-size:11px;padding:15px 20px 30px;line-height:1.8}
-@media(max-width:480px){.card{height:170px}.spread{min-height:180px}}
+.advice b{color:var(--gold)}
+.position{font-size:13px;color:var(--pink);margin-bottom:10px}
+.meme{font-family:'Jua';color:var(--pink);font-size:17px;margin-top:14px}
+.summary{line-height:1.9;color:#eee5fa}
+.lucky{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px
+}
+.lucky div{
+  background:#ffffff0b;padding:15px 8px;border-radius:14px;text-align:center
+}
+.lucky small{display:block;color:var(--muted);margin-bottom:8px}
+.lucky strong{color:var(--gold)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.actions button{flex:1;min-width:130px}
+footer{text-align:center;padding:35px 15px;color:#82758f;font-size:12px;line-height:1.8}
+.notice{font-size:12px;color:#9c8eae;line-height:1.7}
+@media(max-width:500px){
+ h1{font-size:38px}
+ .panel{padding:18px}
+ .lucky{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
+
 <header>
- <div class="eyebrow">YOUR DESTINY IS CALLING</div>
- <h1>MOON TAROT</h1>
- <p class="sub">우주가 보내는 메시지. 가끔은 팩폭도 포함됩니다.</p>
+  <div class="logo">✦ THE MOON KNOWS ✦</div>
+  <h1>🌙 MOON TAROT</h1>
+  <div class="subtitle">
+    오늘의 운명, 카드에게 물어보세요.<br>
+    근데 카드도 가끔 헛소리할 수 있음. ㄹㅇ
+  </div>
 </header>
 
-<main>
-<section class="panel">
- <h2>🔮 오늘의 운명을 확인해 볼까요?</h2>
- <p class="hint">
- 마음속으로 궁금한 일을 떠올려 보세요.<br>
- 우주가 답을 줄 수도 있고, 일단 웃음을 줄 수도 있습니다.
- </p>
+<main class="container">
+  <section class="panel">
+    <h2>🔮 오늘은 무슨 일이 궁금하신가요?</h2>
+    <input id="question" class="question" placeholder="예: 이번 시험 잘 볼 수 있을까? (선택)">
 
- <div class="controls">
-  <button class="active" data-count="1">한 장 뽑기</button>
-  <button data-count="3">세 장 뽑기</button>
- </div>
+    <h2 style="margin-top:24px">🃏 카드를 몇 장 뽑을까요?</h2>
+    <div class="mode">
+      <button class="active" id="oneBtn" onclick="setMode(1)">카드 1장</button>
+      <button class="secondary" id="threeBtn" onclick="setMode(3)">카드 3장</button>
+    </div>
+    <p class="notice" id="modeInfo">카드 한 장으로 오늘의 핵심 메시지를 확인합니다.</p>
+    <button class="primary draw-btn" onclick="drawCards()">✨ 운명의 카드 뽑기</button>
+  </section>
 
- <div class="spread" id="spread"></div>
- <button class="primary" id="draw">✨ 운명 뽑기</button>
-
- <div class="result" id="result">
-  <h2>🌙 당신의 운명 카드</h2>
-  <p class="hint">카드가 말합니다. 너무 심각하게 듣지는 마세요.</p>
-  <div class="results" id="results"></div>
-
-  <h3 class="section-title">🎯 오늘의 종합 운세</h3>
-  <div class="results" id="fortunes"></div>
-
-  <div class="advice" id="advice"></div>
-  <div class="actions">
-   <button id="again">다시 뽑기</button>
-   <button id="share">📋 결과 복사</button>
-  </div>
- </div>
-</section>
+  <section class="panel" id="result">
+    <div class="center">
+      <div class="logo">YOUR TAROT READING</div>
+      <h2>✨ 카드가 나왔습니다!</h2>
+      <p class="subtitle" id="questionResult"></p>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div class="panel" style="background:#ffffff08">
+      <h2>📜 오늘의 종합 해석</h2>
+      <div class="summary" id="summary"></div>
+    </div>
+    <div class="panel" style="background:#ffffff08">
+      <h2>🍀 오늘의 행운 정보</h2>
+      <div class="lucky">
+        <div><small>행운의 색</small><strong id="luckyColor"></strong></div>
+        <div><small>행운의 숫자</small><strong id="luckyNumber"></strong></div>
+        <div><small>행운의 아이템</small><strong id="luckyItem"></strong></div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="secondary" onclick="copyResult()">📋 결과 복사</button>
+      <button class="primary" onclick="drawCards()">🔄 다시 뽑기</button>
+    </div>
+  </section>
 </main>
 
 <footer>
- MOON TAROT · 재미와 자기 성찰을 위한 엔터테인먼트<br>
- 중요한 결정은 타로 결과만으로 내리지 마세요.
+  MOON TAROT © 2026<br>
+  타로는 재미와 자기 생각을 정리하기 위한 콘텐츠입니다.<br>
+  중요한 결정은 카드보다 자신의 판단과 현실적인 정보를 우선하세요.
 </footer>
 
 <script>
-const deck=[
-["바보","🌱","새로운 시작과 가능성","일단 시작해 보세요. 완벽한 준비를 기다리다 보면 내년이 됩니다.","시작이 반이라는데 나머지 반은 어디 갔지?","작은 첫걸음을 내딛어 보세요."],
-["마법사","✨","집중력과 실행력","당신에게는 이미 필요한 도구가 있습니다. 이제 실행할 차례입니다.","능력치는 만렙인데 귀찮음이 보스몹.","미뤄둔 일 하나를 시작하세요."],
-["여사제","🌙","직감과 관찰","조용히 상황을 살펴보세요. 모든 정보가 공개된 것은 아닙니다.","눈치는 빠른데 왜 내 성적은 눈치가 없을까?","확인하고 판단하세요."],
-["여황제","🌷","성장과 풍요","작은 노력이 좋은 결과로 이어질 수 있습니다.","오늘의 나: 귀여움과 가능성으로 가득 참.","자신을 잘 돌보세요."],
-["황제","🏛️","질서와 책임","계획을 세우고 우선순위를 정하세요.","계획표는 완벽한데 실행 버튼이 고장 났나요?","오늘 할 일을 세 가지로 정리하세요."],
-["교황","📜","배움과 조언","경험이 있는 사람에게 조언을 구해 보세요.","검색창보다 선생님이 빠를 수도 있습니다.","도움을 요청해 보세요."],
-["연인","💞","관계와 선택","소통과 솔직함이 관계에 도움이 됩니다.","상대가 내 마음을 읽을 거라는 기대는 잠시 접어두기.","먼저 따뜻하게 말을 건네 보세요."],
-["전차","🏇","의지와 전진","목표를 향해 꾸준히 나아가세요.","오늘만큼은 침대가 당신을 이길 수 없습니다.","목표 하나에 집중하세요."],
-["힘","🦁","인내와 용기","차분하게 상황을 해결할 수 있습니다.","참을 인 세 번이면 과자 세 봉지 참기 가능?","한 단계씩 해결하세요."],
-["은둔자","🏮","성찰과 휴식","잠깐 쉬어가며 자신의 생각을 정리하세요.","배터리도 충전하는데 사람은 왜 안 해요?","충분히 쉬는 시간을 가지세요."],
-["운명의 수레바퀴","🎡","변화와 흐름","예상하지 못한 변화에서 새로운 기회를 발견할 수 있습니다.","인생 업데이트가 시작되었습니다. 변경 사항은 비밀.","유연하게 대응하세요."],
-["정의","⚖️","균형과 공정함","사실을 확인하고 공정하게 판단하세요.","억울하면 증거를 가져오세요. 우주는 객관적입니다.","확인된 정보를 바탕으로 판단하세요."],
-["매달린 사람","🪢","관점의 전환","다른 시각으로 바라보면 해결책이 보일 수 있습니다.","뒤집어 생각해 봅시다. 진짜 뒤집으라는 뜻은 아닙니다.","새로운 방법을 생각하세요."],
-["죽음","🦋","마무리와 변화","불필요한 습관을 정리하고 새로운 단계로 나아가세요.","이름은 무섭지만 사실 변화의 카드입니다.","필요 없는 것을 정리하세요."],
-["절제","🍶","조화와 회복","무리하지 않고 속도를 조절하는 것이 중요합니다.","적당히가 제일 어렵다는 사실을 우주는 알고 있습니다.","균형을 유지하세요."],
-["악마","🔗","집착과 유혹","나에게 도움이 되지 않는 습관을 돌아보세요.","쇼츠 5분만 본다던 사람 어디 갔나요?","시간과 습관을 점검하세요."],
-["탑","⚡","흔들림과 재정비","예상과 다른 상황에서도 다시 정리할 수 있습니다.","갑작스러운 수행평가 공지 같은 느낌.","당황하지 말고 차근차근 해결하세요."],
-["별","⭐","희망과 회복","작은 희망을 발견하고 자신감을 가져 보세요.","당신은 별입니다. 다만 아직 로딩 중일 수 있음.","좋은 순간을 기록하세요."],
-["달","🌕","불확실함과 상상","추측과 사실을 구분하는 것이 중요합니다.","혼자 상상으로 드라마 16부작 완성하지 마세요.","확인되지 않은 정보는 확인하세요."],
-["태양","☀️","활력과 긍정","자신감을 갖고 즐거운 일을 주변과 나누세요.","오늘의 주인공 등장. 배경음악 깔아주세요.","기쁜 일을 나누세요."],
-["심판","📯","깨달음과 새 출발","지난 경험에서 배운 점을 활용하세요.","과거의 실수를 반복하지 않는 것이 진정한 성장.","배운 점을 다음 선택에 활용하세요."],
-["세계","🌍","완성과 성취","하나의 과정이 마무리되는 시기입니다.","드디어 퀘스트 완료! 다음 스테이지로 이동.","스스로의 성취를 축하하세요."]
+const deck = [
+{
+name:"바보",en:"The Fool",emoji:"🧳",keyword:"새로운 시작 · 도전 · 자유",
+meaning:"새로운 일을 시작하기 좋은 시기라는 뜻입니다. 처음이라 조금 무서울 수도 있지만, 경험 자체가 큰 도움이 될 수 있어요. 다만 아무 생각 없이 뛰어들지는 마세요.",
+advice:"새로운 기회가 보이면 너무 겁먹지 말고 한 걸음 시작해 보세요.",
+meme:"일단 시작해 보는 거임. 가보자고~ 야르!"
+},
+{
+name:"마법사",en:"The Magician",emoji:"🪄",keyword:"능력 · 자신감 · 실행",
+meaning:"이미 필요한 능력이나 재료를 가지고 있을 가능성이 큽니다. 생각만 하기보다 직접 행동으로 옮기는 게 중요해요.",
+advice:"내가 할 수 있는 일부터 하나씩 시작해 보세요.",
+meme:"잠재력 폼 미쳤다. 이제 실행만 남음."
+},
+{
+name:"여사제",en:"The High Priestess",emoji:"🌙",keyword:"직감 · 비밀 · 차분함",
+meaning:"지금은 서두르기보다 상황을 자세히 살펴볼 때입니다. 겉으로 보이는 것만 믿지 말고 충분히 생각해 보세요.",
+advice:"모르는 것이 있다면 먼저 확인하고 결정하세요.",
+meme:"촉이 오긴 하는데 일단 관찰 모드 ON."
+},
+{
+name:"여황제",en:"The Empress",emoji:"🌷",keyword:"성장 · 풍요 · 배려",
+meaning:"주변 사람들과 좋은 관계를 만들고, 자신이 좋아하는 일을 키워 나가기 좋은 카드입니다. 작은 노력도 시간이 지나면 큰 결과가 될 수 있어요.",
+advice:"자신과 주변 사람을 잘 챙겨 주세요.",
+meme:"성장 버프 들어왔습니다. 아주 나이스."
+},
+{
+name:"황제",en:"The Emperor",emoji:"👑",keyword:"책임 · 계획 · 안정",
+meaning:"목표를 이루려면 계획과 꾸준함이 중요하다는 뜻입니다. 기분에 따라 움직이기보다 정한 일을 차근차근 해 보세요.",
+advice:"해야 할 일을 정리하고 순서대로 실천하세요.",
+meme:"계획 세우는 순간 이미 반은 성공한 거임."
+},
+{
+name:"교황",en:"The Hierophant",emoji:"📖",keyword:"배움 · 조언 · 규칙",
+meaning:"경험이 많은 사람에게 조언을 구하면 도움이 될 수 있습니다. 혼자 해결하려고 하기보다 좋은 방법을 배워 보세요.",
+advice:"선생님이나 믿을 만한 사람의 조언을 들어 보세요.",
+meme:"혼자 끙끙대지 말고 질문 ㄱㄱ."
+},
+{
+name:"연인",en:"The Lovers",emoji:"💞",keyword:"관계 · 선택 · 조화",
+meaning:"사람들과의 관계나 중요한 선택이 주제가 될 수 있습니다. 상대방의 마음뿐 아니라 자신의 생각도 솔직하게 살펴보세요.",
+advice:"다른 사람의 선택을 존중하면서 자신의 마음도 표현하세요.",
+meme:"관계의 밸런스가 중요합니다. 눈치 게임 금지."
+},
+{
+name:"전차",en:"The Chariot",emoji:"🏎️",keyword:"의지 · 집중 · 전진",
+meaning:"목표를 향해 나아갈 힘이 있다는 뜻입니다. 중간에 방해가 생겨도 포기하지 않고 집중하면 좋은 경험을 얻을 수 있어요.",
+advice:"목표를 하나 정하고 집중해 보세요.",
+meme:"브레이크 풀고 전진! 단, 안전운전 필수."
+},
+{
+name:"힘",en:"Strength",emoji:"🦁",keyword:"용기 · 인내 · 마음의 힘",
+meaning:"진짜 강함은 무조건 이기는 것이 아니라 감정을 잘 다루고 기다릴 줄 아는 것입니다. 부드럽지만 단단하게 행동해 보세요.",
+advice:"화가 나거나 조급할 때 잠깐 멈추고 생각하세요.",
+meme:"조용한 강자가 진짜 무서운 법. ㄹㅇ."
+},
+{
+name:"은둔자",en:"The Hermit",emoji:"🏮",keyword:"휴식 · 생각 · 자기 발견",
+meaning:"잠깐 혼자 생각할 시간이 필요할 수 있습니다. 다른 사람의 의견에 휩쓸리지 말고 내가 진짜 원하는 것이 무엇인지 생각해 보세요.",
+advice:"잠깐 쉬면서 자신의 마음을 정리해 보세요.",
+meme:"잠수 아님. 충전 중입니다. 건들지 마세요."
+},
+{
+name:"운명의 수레바퀴",en:"Wheel of Fortune",emoji:"🎡",keyword:"변화 · 기회 · 흐름",
+meaning:"상황이 바뀌거나 예상하지 못한 기회가 찾아올 수 있다는 의미입니다. 모든 일이 계획대로 되지는 않지만 변화에 잘 적응하는 것이 중요해요.",
+advice:"새로운 상황이 생기면 유연하게 대처하세요.",
+meme:"전개 무슨 일? 갑자기 장르 바뀜 ㄷㄷ."
+},
+{
+name:"정의",en:"Justice",emoji:"⚖️",keyword:"공정함 · 판단 · 책임",
+meaning:"감정만으로 결정하기보다 사실을 확인하고 공정하게 판단해야 할 때입니다. 자신의 행동에 책임지는 것도 중요합니다.",
+advice:"결정하기 전에 양쪽의 입장을 모두 생각하세요.",
+meme:"팩트 체크 들어갑니다. 억울하면 증거 제출."
+},
+{
+name:"매달린 사람",en:"The Hanged Man",emoji:"🙃",keyword:"기다림 · 새로운 관점 · 멈춤",
+meaning:"지금은 무조건 앞으로 달려가기보다 잠시 멈추는 것이 도움이 될 수 있습니다. 다른 관점에서 문제를 바라보면 해결 방법이 보일 수 있어요.",
+advice:"조급해하지 말고 다른 방법도 생각해 보세요.",
+meme:"멈췄다고 끝난 게 아님. 잠깐 로딩 중."
+},
+{
+name:"죽음",en:"Death",emoji:"🍂",keyword:"마무리 · 변화 · 새로운 시작",
+meaning:"무언가가 끝나고 새로운 단계로 넘어가는 변화를 뜻합니다. 실제 나쁜 일이 생긴다는 의미는 아닙니다. 오래된 습관이나 생각을 정리할 기회일 수 있어요.",
+advice:"필요 없는 것을 정리하고 새로운 시작을 준비하세요.",
+meme:"시즌 종료! 다음 시즌 준비 들어갑니다."
+},
+{
+name:"절제",en:"Temperance",emoji:"🪽",keyword:"균형 · 조화 · 인내",
+meaning:"한쪽으로 너무 치우치지 않는 것이 중요합니다. 공부와 휴식, 친구와 나만의 시간처럼 여러 가지를 적당히 조절해 보세요.",
+advice:"무리하지 말고 꾸준히 균형을 맞추세요.",
+meme:"밸런스 게임의 정답은 적당히. 과몰입 금지."
+},
+{
+name:"악마",en:"The Devil",emoji:"⛓️",keyword:"유혹 · 집착 · 습관",
+meaning:"나에게 좋지 않은 습관이나 지나친 집착이 있는지 돌아볼 때입니다. 스스로를 탓하기보다 무엇이 나를 힘들게 하는지 알아보세요.",
+advice:"나에게 도움이 되지 않는 습관을 하나씩 바꿔 보세요.",
+meme:"알고리즘에 끌려다니지 말고 정신 차리기."
+},
+{
+name:"탑",en:"The Tower",emoji:"⚡",keyword:"갑작스러운 변화 · 깨달음 · 재정비",
+meaning:"예상하지 못한 변화가 생기거나 기존 생각을 다시 살펴볼 수 있습니다. 당황스럽더라도 무엇을 배울 수 있는지 생각해 보세요.",
+advice:"계획이 바뀌어도 침착하게 다시 정리하세요.",
+meme:"갑자기요? 당황하지 말고 재정비 ㄱㄱ."
+},
+{
+name:"별",en:"The Star",emoji:"⭐",keyword:"희망 · 회복 · 가능성",
+meaning:"힘든 일이 있었다면 조금씩 기분이 나아지고 희망을 찾을 수 있다는 카드입니다. 작은 목표부터 다시 시작해 보세요.",
+advice:"자신을 믿고 작은 성취를 쌓아 보세요.",
+meme:"희망 회복 중. 이 분위기 아주 좋습니다."
+},
+{
+name:"달",en:"The Moon",emoji:"🌕",keyword:"상상 · 불확실함 · 감정",
+meaning:"아직 정확히 알 수 없는 일이 있을 수 있습니다. 걱정이나 상상만으로 결론을 내리지 말고 사실을 확인하는 것이 좋아요.",
+advice:"불안한 마음이 들면 확인할 수 있는 것부터 살펴보세요.",
+meme:"혼자 상상으로 시즌 8까지 만들지 마세요."
+},
+{
+name:"태양",en:"The Sun",emoji:"☀️",keyword:"기쁨 · 자신감 · 성공",
+meaning:"밝고 긍정적인 에너지를 나타내는 카드입니다. 노력한 것을 인정받거나 즐거운 경험을 할 수 있다는 의미로 해석합니다.",
+advice:"좋은 일이 있다면 마음껏 즐기고 주변과 나눠 보세요.",
+meme:"오늘 주인공 등장. 폼 미쳤다 진짜."
+},
+{
+name:"심판",en:"Judgement",emoji:"📯",keyword:"깨달음 · 돌아보기 · 새 출발",
+meaning:"지난 일을 돌아보고 새로운 결정을 내릴 시기라는 의미입니다. 실수했더라도 배운 점을 찾고 다시 시작할 수 있어요.",
+advice:"과거의 경험을 바탕으로 더 나은 선택을 해 보세요.",
+meme:"과거의 나에게서 업데이트 완료."
+},
+{
+name:"세계",en:"The World",emoji:"🌍",keyword:"완성 · 성취 · 새로운 단계",
+meaning:"하나의 목표를 마무리하고 다음 단계로 넘어가는 모습을 나타냅니다. 지금까지 노력한 자신을 인정해 주세요.",
+advice:"이룬 것을 돌아보고 다음 목표를 세워 보세요.",
+meme:"엔딩 크레딧 올라갑니다. 다음 챕터 가보자고!"
+}
 ];
 
-const categories=[
- ["💗 연애운","좋은 대화가 시작될 수 있어요.","먼저 말을 걸어 보는 것도 좋겠어요."],
- ["🤝 우정운","친구와 즐거운 시간을 보내기 좋아요.","작은 배려가 큰 웃음이 됩니다."],
- ["📚 공부운","집중할 부분을 정하면 도움이 됩니다.","일단 책을 펴는 것이 첫 번째 관문!"],
- ["🍀 행운운","일상에서 작은 행운을 발견해 보세요.","주변을 조금 더 살펴보세요."]
-];
-const colors=["보라색","하늘색","노란색","분홍색","민트색","주황색"];
-const items=["초콜릿","볼펜","이어폰","작은 메모장","물병","행운의 간식"];
-let count=1,picked=[],busy=false;
+let mode=1;
+let lastResult=[];
+let lastQuestion="";
 
-const spread=document.getElementById("spread");
-const result=document.getElementById("result");
-const drawButton=document.getElementById("draw");
-
-function backs(){
- spread.innerHTML="";
- for(let i=0;i<count;i++){
-  const c=document.createElement("div");
-  c.className="card back";
-  c.innerHTML='<div class="card-inner"><div class="symbol">✦</div></div>';
-  spread.appendChild(c);
- }
+function setMode(n){
+ mode=n;
+ document.getElementById('oneBtn').className=n===1?'active':'secondary';
+ document.getElementById('threeBtn').className=n===3?'active':'secondary';
+ document.getElementById('modeInfo').textContent=
+ n===1?'카드 한 장으로 오늘의 핵심 메시지를 확인합니다.':
+ '과거 · 현재 · 앞으로의 방향을 카드 세 장으로 살펴봅니다.';
 }
 
-document.querySelectorAll("[data-count]").forEach(b=>{
- b.addEventListener("click",()=>{
-  if(busy)return;
-  count=Number(b.dataset.count);
-  document.querySelectorAll("[data-count]").forEach(x=>x.classList.toggle("active",x===b));
-  result.classList.remove("show");
-  drawButton.textContent="✨ 운명 뽑기";
-  backs();
+function shuffle(array){
+ const a=[...array];
+ for(let i=a.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [a[i],a[j]]=[a[j],a[i]];
+ }
+ return a;
+}
+
+function drawCards(){
+ lastQuestion=document.getElementById('question').value.trim();
+ lastResult=shuffle(deck).slice(0,mode);
+ const positions=mode===1?['오늘의 메시지']:['과거','현재','앞으로의 방향'];
+
+ document.getElementById('questionResult').textContent=
+ lastQuestion?'질문: '+lastQuestion:'오늘의 운세를 확인합니다.';
+
+ document.getElementById('cards').innerHTML=lastResult.map((card,i)=>`
+ <article class="tarot-card" style="animation-delay:${i*.15}s">
+  <div class="position">${positions[i]}</div>
+  <div class="card-emoji">${card.emoji}</div>
+  <div class="card-name">${card.name}</div>
+  <div class="card-en">${card.en}</div>
+  <div class="keyword">${card.keyword}</div>
+  <div class="meaning">${card.meaning}</div>
+  <div class="advice"><b>💡 카드의 조언</b><br>${card.advice}</div>
+  <div class="meme">${card.meme}</div>
+ </article>
+ `).join('');
+
+ const summary=mode===1
+ ?`오늘의 핵심은 <b>${lastResult[0].keyword}</b>입니다.<br>${lastResult[0].meaning}<br><br>너무 결과에 얽매이지 말고, 카드의 조언 중 실천할 수 있는 것부터 시작해 보세요.`
+ :`<b>과거:</b> ${lastResult[0].meaning}<br><br><b>현재:</b> ${lastResult[1].meaning}<br><br><b>앞으로의 방향:</b> ${lastResult[2].meaning}<br><br>세 장의 카드를 종합하면, 지금까지의 경험을 바탕으로 현재를 살피고 앞으로의 선택을 준비하는 것이 중요합니다. 미래가 정해져 있다는 뜻은 아니니 참고용으로 봐 주세요.`;
+
+ document.getElementById('summary').innerHTML=summary;
+
+ const colors=['보라색 💜','하늘색 🩵','분홍색 🩷','금색 💛','초록색 💚','검정색 🖤'];
+ const items=['좋아하는 필기구','이어폰','작은 메모장','책 한 권','물병','행운의 액세서리'];
+ document.getElementById('luckyColor').textContent=colors[Math.floor(Math.random()*colors.length)];
+ document.getElementById('luckyNumber').textContent=1+Math.floor(Math.random()*99);
+ document.getElementById('luckyItem').textContent=items[Math.floor(Math.random()*items.length)];
+
+ document.getElementById('result').style.display='block';
+ document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+async function copyResult(){
+ if(!lastResult.length)return;
+ const positions=mode===1?['오늘의 메시지']:['과거','현재','앞으로의 방향'];
+ let text=`🌙 MOON TAROT\n`;
+ if(lastQuestion)text+=`질문: ${lastQuestion}\n`;
+ lastResult.forEach((card,i)=>{
+  text+=`\n[${positions[i]}] ${card.name} (${card.en})\n`;
+  text+=`키워드: ${card.keyword}\n`;
+  text+=`${card.meaning}\n`;
+  text+=`조언: ${card.advice}\n`;
  });
-});
-
-function random(arr){return arr[Math.floor(Math.random()*arr.length)]}
-
-function draw(){
- if(busy)return;
- busy=true;
- result.classList.remove("show");
- drawButton.textContent="🌌 우주와 연결 중...";
- backs();
- document.querySelectorAll(".card").forEach(c=>c.classList.add("shake"));
-
- setTimeout(()=>{
-  const pool=[...deck];
-  picked=[];
-  while(picked.length<count){
-   picked.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
-  }
-
-  const labels=count===1?["오늘의 메시지"]:["과거","현재","앞으로의 방향"];
-
-  document.getElementById("results").innerHTML=picked.map((c,i)=>`
-   <article class="meaning">
-    <div class="position">${labels[i]}</div>
-    <div class="emoji">${c[1]}</div>
-    <h3>${c[0]}</h3>
-    <strong>${c[2]}</strong>
-    <p>${c[3]}</p>
-    <div class="joke">💬 ${c[4]}</div>
-   </article>
-  `).join("");
-
-  const fortunes=categories.map(c=>`
-   <article class="fortune">
-    <h3>${c[0]}</h3>
-    <p>${c[1]}</p>
-    <p>${c[2]}</p>
-   </article>
-  `).join("");
-
-  document.getElementById("fortunes").innerHTML=fortunes;
-
-  const color=random(colors);
-  const item=random(items);
-  const number=Math.floor(Math.random()*99)+1;
-
-  document.getElementById("advice").innerHTML=`
-   ✨ <b>오늘의 우주 공지사항</b><br>
-   행운 색상: <b>${color}</b><br>
-   행운 아이템: <b>${item}</b><br>
-   행운 숫자: <b>${number}</b><br>
-   오늘의 미션: <b>누군가에게 진심으로 칭찬 한마디 하기</b><br><br>
-   <span style="color:#e8c985">${random(picked)[5]}</span>
-  `;
-
-  spread.innerHTML=picked.map(c=>`
-   <div class="card">
-    <div class="card-inner">
-     <div class="symbol">${c[1]}</div>
-     <div style="font-size:13px">${c[0]}</div>
-    </div>
-   </div>
-  `).join("");
-
-  busy=false;
-  result.classList.add("show");
-  drawButton.textContent="다시 섞어서 뽑기 ✦";
-  result.scrollIntoView({behavior:"smooth",block:"nearest"});
- },850);
-}
-
-drawButton.addEventListener("click",draw);
-
-document.getElementById("again").addEventListener("click",()=>{
- result.classList.remove("show");
- backs();
- drawButton.textContent="✨ 운명 뽑기";
- window.scrollTo({top:0,behavior:"smooth"});
-});
-
-document.getElementById("share").addEventListener("click",async()=>{
- if(!picked.length)return;
- const labels=count===1?["오늘의 메시지"]:["과거","현재","앞으로의 방향"];
- const txt="🌙 MOON TAROT\n\n"+
- picked.map((c,i)=>`${labels[i]}: ${c[0]}\n${c[2]}\n${c[3]}\n${c[4]}`).join("\n\n")+
- "\n\n재미로 보는 오늘의 타로!";
+ text+='\n※ 타로는 재미와 자기 생각을 정리하기 위한 참고 콘텐츠입니다.';
  try{
-  await navigator.clipboard.writeText(txt);
-  document.getElementById("share").textContent="복사 완료 ✓";
+  await navigator.clipboard.writeText(text);
+  alert('📋 결과 복사 완료! 친구한테 공유 ㄱㄱ');
  }catch(e){
-  alert(txt);
+  const area=document.createElement('textarea');
+  area.value=text;
+  document.body.appendChild(area);
+  area.select();
+  document.execCommand('copy');
+  area.remove();
+  alert('📋 결과 복사를 시도했습니다!');
  }
-});
-
-backs();
+}
 </script>
 </body>
 </html>
